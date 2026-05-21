@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LockrAI — Smart Storage, Smarter Conversations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #1B3A5C;
+    --blue-mid: #254d79;
+    --blue-light: #3872a6;
+    --blue-pale: #e8f0f8;
+    --sand: #c9a96e;
+    --sand-light: #e8d5b7;
+    --sand-pale: #f7f2ea;
+    --cream: #faf8f4;
+    --white: #ffffff;
+    --orange: #d4721a;
+    --orange-hover: #bb621A;
+    --text-dark: #1a2535;
+    --text-mid: #3d4e63;
+    --text-soft: #6e7e94;
+    --border: #dde4ed;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --shadow-card: 0 4px 24px rgba(27,58,92,0.08), 0 1px 4px rgba(27,58,92,0.06);
+    --shadow-hover: 0 8px 40px rgba(27,58,92,0.14), 0 2px 8px rgba(27,58,92,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .nav-brand .brand-dot { color: var(--orange); }
+  .nav-icon {
+    width: 34px; height: 34px; background: var(--blue);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  .nav-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--sand); stroke-width: 2; }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--text-mid); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .btn-nav {
+    background: var(--orange); color: white;
+    border: none; border-radius: var(--radius-sm);
+    padding: 0.5rem 1.2rem; font-size: 0.85rem; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-nav:hover { background: var(--orange-hover); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 80px;
+    gap: 4rem;
+    background: linear-gradient(135deg, var(--cream) 0%, #f0e8d9 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(27,58,92,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-pale); border: 1px solid rgba(27,58,92,0.15);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.78rem; font-weight: 600; color: var(--blue);
+    letter-spacing: 0.04em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge .pulse {
+    width: 8px; height: 8px; background: var(--orange);
+    border-radius: 50%; animation: pulse 2s ease infinite;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--blue);
+    margin-bottom: 1.25rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--orange); }
+  .hero p.subtitle {
+    font-size: 1.05rem; color: var(--text-mid);
+    max-width: 520px; line-height: 1.75;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--orange); color: white;
+    border: none; border-radius: var(--radius-md);
+    padding: 0.9rem 2rem; font-size: 0.95rem; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(212,114,26,0.35);
+  }
+  .btn-primary:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,114,26,0.4); }
+  .btn-primary svg { width: 18px; height: 18px; }
+  .btn-secondary {
+    background: transparent; color: var(--blue);
+    border: 1.5px solid var(--blue);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1.75rem; font-size: 0.95rem; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--blue); color: white; }
+  .hero-phone {
+    font-size: 0.9rem; color: var(--text-soft);
+    display: flex; align-items: center; gap: 6px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-phone span { font-weight: 600; color: var(--blue); font-size: 1rem; }
+  .hero-phone a { color: inherit; text-decoration: none; }
+
+  /* Hero Visual */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeIn 0.8s 0.3s ease both;
+    position: relative;
+  }
+  .locker-scene {
+    width: 100%; max-width: 480px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 2rem;
+    position: relative;
+  }
+  .locker-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .locker-unit {
+    aspect-ratio: 0.75;
+    border-radius: 8px;
+    border: 2px solid;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+    cursor: default;
+  }
+  .locker-unit:hover { transform: scale(1.02); }
+  .locker-unit.blue { background: var(--blue-pale); border-color: var(--blue-light); }
+  .locker-unit.sand { background: #f5ead6; border-color: var(--sand); }
+  .locker-unit.occupied { background: #eef5ee; border-color: #6aab6a; }
+  .locker-unit .handle {
+    position: absolute; right: 8px; top: 50%;
+    transform: translateY(-50%);
+    width: 6px; height: 28px;
+    background: currentColor; border-radius: 3px;
+    opacity: 0.35;
+  }
+  .locker-unit .lock {
+    position: absolute; left: 8px; bottom: 8px;
+    width: 14px; height: 14px;
+  }
+  .locker-unit .vent-lines {
+    position: absolute; left: 6px; top: 10px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .vent-line { width: 18px; height: 2px; background: currentColor; opacity: 0.2; border-radius: 1px; }
+  .locker-unit.available::after {
+    content: 'Available';
+    position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--orange); white-space: nowrap;
+  }
+  .ai-badge {
+    position: absolute; top: -16px; right: -16px;
+    background: var(--blue); color: white;
+    border-radius: 50%; width: 70px; height: 70px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.6rem; font-weight: 700; text-align: center; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 16px rgba(27,58,92,0.3);
+    animation: float 4s ease-in-out infinite;
+  }
+  .ai-badge .ai-text { font-size: 0.95rem; font-weight: 700; }
+  .call-card {
+    background: var(--sand-pale); border: 1px solid var(--sand-light);
+    border-radius: var(--radius-sm); padding: 0.85rem 1rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .call-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--orange); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    animation: ring 3s ease-in-out infinite;
+  }
+  .call-icon svg { width: 16px; height: 16px; fill: white; }
+  .call-info { flex: 1; }
+  .call-info p { font-size: 0.8rem; color: var(--text-soft); margin-bottom: 1px; }
+  .call-info strong { font-size: 0.88rem; color: var(--text-dark); }
+  .waveform {
+    display: flex; align-items: center; gap: 2px; flex-shrink: 0;
+  }
+  .wave-bar {
+    width: 3px; background: var(--orange); border-radius: 2px; opacity: 0.7;
+    animation: wave 0.8s ease-in-out infinite alternate;
+  }
+  .wave-bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+  .wave-bar:nth-child(2) { height: 16px; animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { height: 22px; animation-delay: 0.2s; }
+  .wave-bar:nth-child(4) { height: 14px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { height: 18px; animation-delay: 0.15s; }
+  .wave-bar:nth-child(6) { height: 10px; animation-delay: 0.25s; }
+
+  /* ── SECTION BASICS ── */
+  section { padding: 90px 5%; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before {
+    content: ''; width: 20px; height: 2px;
+    background: var(--orange); display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; color: var(--blue);
+    line-height: 1.25; margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-mid);
+    max-width: 560px; line-height: 1.75;
+  }
+
+  /* ── PROBLEM / SOLUTION ── */
+  .problem {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .problem-questions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    margin-top: 2rem;
+  }
+  .q-chip {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.5rem 1rem;
+    font-size: 0.82rem; font-weight: 500; color: var(--text-mid);
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+  }
+  .q-chip:hover { background: var(--blue-pale); border-color: var(--blue-light); color: var(--blue); }
+  .q-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .solution-box {
+    background: var(--blue);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .solution-box::after {
+    content: '';
+    position: absolute; bottom: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .solution-box .sol-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .solution-box .sol-icon svg { width: 26px; height: 26px; stroke: var(--sand); fill: none; stroke-width: 1.8; }
+  .solution-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    color: white; margin-bottom: 0.75rem;
+  }
+  .solution-box p { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.75; margin-bottom: 1.5rem; }
+  .solution-stats { display: flex; gap: 1.5rem; }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--sand); }
+  .stat span { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+
+  /* ── FEATURES ── */
+  .features { background: var(--cream); }
+  .features-header { text-align: center; max-width: 640px; margin: 0 auto 4rem; }
+  .features-header .section-label { justify-content: center; }
+  .features-header .section-label::before { display: none; }
+  .features-header .section-sub { margin: 0 auto; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .feat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: transparent;
+    transition: background 0.25s;
+  }
+  .feat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--blue-pale); }
+  .feat-card:hover::before { background: var(--orange); }
+  .feat-icon {
+    width: 48px; height: 48px;
+    background: var(--blue-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.1rem;
+  }
+  .feat-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--blue); stroke-width: 2; }
+  .feat-card h4 { font-size: 1rem; font-weight: 600; color: var(--blue); margin-bottom: 0.5rem; }
+  .feat-card p { font-size: 0.88rem; color: var(--text-soft); line-height: 1.7; }
+
+  /* ── JOURNEY ── */
+  .journey { background: var(--white); }
+  .journey-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .journey-steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 1.25rem;
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 22px; top: 52px;
+    width: 2px; bottom: 0;
+    background: linear-gradient(to bottom, var(--blue-light), var(--border));
+  }
+  .step-num {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--blue); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 700; z-index: 1;
+    font-family: 'Playfair Display', serif;
+  }
+  .step-content { padding-bottom: 2rem; padding-top: 8px; }
+  .step-content h4 { font-size: 1rem; font-weight: 600; color: var(--blue); margin-bottom: 0.3rem; }
+  .step-content p { font-size: 0.87rem; color: var(--text-soft); line-height: 1.65; }
+  .journey-cta {
+    background: var(--sand-pale);
+    border: 1px solid var(--sand-light);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .journey-cta .phone-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--blue);
+    margin: 1rem 0;
+    display: block;
+    text-decoration: none;
+  }
+  .journey-cta .phone-display:hover { color: var(--orange); }
+  .journey-cta p { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 1.5rem; }
+
+  /* ── TRUST ── */
+  .trust { background: var(--cream); }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+  }
+  .trust-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .trust-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+  .trust-item .ti {
+    width: 52px; height: 52px;
+    background: var(--blue-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.4rem;
+  }
+  .trust-item h5 { font-size: 0.92rem; font-weight: 600; color: var(--blue); margin-bottom: 0.3rem; }
+  .trust-item p { font-size: 0.8rem; color: var(--text-soft); line-height: 1.6; }
+
+  /* ── CHATBOT PREVIEW ── */
+  .chatbot-section { background: var(--white); text-align: center; }
+  .chatbot-preview {
+    max-width: 540px; margin: 3rem auto 0;
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem; text-align: center;
+    position: relative;
+  }
+  .coming-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--orange); color: white;
+    border-radius: 100px; padding: 4px 14px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .chat-mockup {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 1rem;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .chat-bubble {
+    display: inline-flex; align-items: flex-start; gap: 8px;
+    padding: 0.65rem 0.9rem;
+    border-radius: 14px;
+    font-size: 0.875rem; font-weight: 400;
+    text-align: left; max-width: 85%;
+  }
+  .chat-bubble.ai { background: var(--blue-pale); color: var(--blue); align-self: flex-start; border-radius: 4px 14px 14px 14px; }
+  .chat-bubble.user { background: var(--blue); color: white; align-self: flex-end; border-radius: 14px 4px 14px 14px; }
+  .chat-input {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.5rem 1rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+  }
+  .chat-input span { font-size: 0.82rem; color: var(--text-soft); }
+  .chat-send-btn {
+    width: 30px; height: 30px; background: var(--orange);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .chat-send-btn svg { width: 14px; height: 14px; fill: white; }
+  .chatbot-section .section-sub { margin: 0.75rem auto; max-width: 480px; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--blue);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 400px;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .final-cta .section-label { color: var(--sand); }
+  .final-cta .section-label::before { background: var(--sand); }
+  .final-cta .section-title { color: white; }
+  .final-cta .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 2.5rem; }
+  .btn-cta-large {
+    background: var(--orange); color: white;
+    border: none; border-radius: var(--radius-md);
+    padding: 1.1rem 2.5rem; font-size: 1.05rem; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.25s;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  }
+  .btn-cta-large:hover { background: var(--orange-hover); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .cta-phone { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-top: 1rem; }
+  .cta-phone a { color: var(--sand-light); text-decoration: none; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f2440;
+    color: rgba(255,255,255,0.45);
+    text-align: center; padding: 2rem;
+    font-size: 0.82rem;
+  }
+  footer a { color: var(--sand-light); text-decoration: none; }
+
+  /* ── FLOATING CHATBOT ── */
+  /* ========================================================
+     FUTURE CHATBOT INTEGRATION POINT
+     Replace the static bubble below with your live chat SDK.
+     e.g. Tidio, Intercom, custom WebSocket endpoint, etc.
+     ======================================================== */
+  .chat-widget {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .chat-bubble-popup {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 4px 18px;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem; font-weight: 500; color: var(--text-dark);
+    max-width: 220px;
+    box-shadow: var(--shadow-card);
+    animation: chatEntrance 0.6s 1.5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .chat-trigger {
+    width: 60px; height: 60px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 4px 20px rgba(27,58,92,0.4);
+    animation: chatEntrance 0.6s 1.2s cubic-bezier(.34,1.56,.64,1) both,
+               floatChat 6s 2s ease-in-out infinite;
+    position: relative;
+  }
+  .chat-trigger svg { width: 26px; height: 26px; fill: none; stroke: white; stroke-width: 2; }
+  .chat-trigger::after {
+    content: '';
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(27,58,92,0.2);
+    animation: chatPulse 2.5s ease infinite;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes floatChat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes ring {
+    0%, 100% { transform: rotate(0deg); }
+    10%, 30% { transform: rotate(-8deg); }
+    20%, 40% { transform: rotate(8deg); }
+    50% { transform: rotate(0deg); }
+  }
+  @keyframes wave {
+    from { transform: scaleY(0.5); }
+    to { transform: scaleY(1.2); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+  @keyframes chatPulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0; transform: scale(1.5); }
+  }
+  @keyframes chatEntrance {
+    from { opacity: 0; transform: scale(0.5) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 90px; gap: 2.5rem; text-align: center; }
+    .hero p.subtitle { margin: 0 auto 2rem; }
+    .hero-actions { justify-content: center; }
+    .hero-phone { justify-content: center; }
+    .hero-visual { max-width: 400px; margin: 0 auto; }
+    .problem { grid-template-columns: 1fr; gap: 2.5rem; }
+    .journey-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 4%; }
+    .chat-widget { bottom: 16px; right: 16px; }
+    .chat-bubble-popup { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+      </svg>
+    </div>
+    Lockr<span class="brand-dot">AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#journey">How it works</a>
+    <a href="#trust">Security</a>
+    <a href="tel:+14314423844" class="btn-nav">Call Agent</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      AI Phone Agent — Live Now
+    </div>
+    <h1>Rent your storage space faster with an <em>intelligent</em> virtual assistant</h1>
+    <p class="subtitle">An AI phone agent available 24/7 to answer customer questions, guide rental inquiries, and improve the experience from the very first contact.</p>
+    <div class="hero-actions">
+      <a href="tel:+14314423844" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Contact our virtual agent
+      </a>
+      <a href="#features" class="btn-secondary">Discover features</a>
+    </div>
+    <div class="hero-phone">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Direct line: <a href="tel:+14314423844"><span>+1 (431) 442-3844</span></a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="locker-scene">
+      <div class="ai-badge">
+        <span class="ai-text">AI</span>
+        Active
+      </div>
+      <div class="locker-grid">
+        <div class="locker-unit blue">
+          <div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div>
+          <div class="handle" style="color:var(--blue-mid)"></div>
+        </div>
+        <div class="locker-unit sand available">
+          <div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div>
+          <div class="handle" style="color:var(--sand)"></div>
+        </div>
+        <div class="locker-unit occupied">
+          <div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div>
+          <div class="handle" style="color:#6aab6a"></div>
+        </div>
+        <div class="locker-unit sand available">
+          <div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div>
+          <div class="handle" style="color:var(--sand)"></div>
+        </div>
+        <div class="locker-unit blue">
+          <div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div>
+          <div class="handle" style="color:var(--blue-mid)"></div>
+        </div>
+        <div class="locker-unit occupied">
+          <div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div>
+          <div class="handle" style="color:#6aab6a"></div>
+        </div>
+      </div>
+      <div class="call-card">
+        <div class="call-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="call-info">
+          <p>AI Agent responding…</p>
+          <strong>Available 24/7</strong>
+        </div>
+        <div class="waveform">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROBLEM / SOLUTION ── -->
+<section class="problem" id="solution">
+  <div class="reveal">
+    <div class="section-label">The Challenge</div>
+    <h2 class="section-title">Your customers need answers — immediately</h2>
+    <p class="section-sub">Every missed call is a missed rental. Customers expect instant, clear answers before they commit to renting a space.</p>
+    <div class="problem-questions">
+      <div class="q-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Access hours?
+      </div>
+      <div class="q-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        What's the price?
+      </div>
+      <div class="q-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Any units free?
+      </div>
+      <div class="q-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Is it secure?
+      </div>
+      <div class="q-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+        Which size fits me?
+      </div>
+      <div class="q-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        How do I rent?
+      </div>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:0.15s">
+    <div class="solution-box">
+      <div class="sol-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <h3>One call. Every answer.</h3>
+      <p>Our AI phone agent answers all customer questions instantly — pricing, availability, access hours, security details, and rental steps — without you lifting a finger. Every call becomes an opportunity.</p>
+      <div class="solution-stats">
+        <div class="stat">
+          <strong>24/7</strong>
+          <span>Available</span>
+        </div>
+        <div class="stat">
+          <strong>0s</strong>
+          <span>Hold time</span>
+        </div>
+        <div class="stat">
+          <strong>100%</strong>
+          <span>Calls answered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features" id="features">
+  <div class="features-header reveal">
+    <div class="section-label">AI Phone Agent</div>
+    <h2 class="section-title">Everything your customers need, handled automatically</h2>
+    <p class="section-sub">A complete virtual assistant experience that makes your storage business look more professional and run more efficiently.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card reveal">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <h4>Answers all FAQs instantly</h4>
+      <p>Prices, availability, unit sizes, access hours, security — every common question answered immediately with no wait time.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.05s">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      </div>
+      <h4>Faster customer guidance</h4>
+      <p>Callers get clear, helpful answers in seconds — moving from interest to intent without friction or frustration.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.1s">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      </div>
+      <h4>Guides to the right unit size</h4>
+      <p>The agent asks a few smart questions and helps customers find the exact storage size they need — every time.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.15s">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h4>Collects customer information</h4>
+      <p>Name, contact details, and preferences captured automatically — ready for follow-up and rental conversion.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.2s">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      </div>
+      <h4>Supports rental inquiries</h4>
+      <p>From first question to booking intent — the agent guides callers through the complete rental process seamlessly.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.25s">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h4>Elevates your brand image</h4>
+      <p>A professional AI agent gives your storage business a modern, tech-forward reputation that builds instant trust.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.1s">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h4>Reduces admin workload</h4>
+      <p>No more repetitive phone calls answered manually. Free up your time and focus on growing your rental portfolio.</p>
+    </div>
+    <div class="feat-card reveal" style="transition-delay:0.15s">
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h4>Improves conversion rates</h4>
+      <p>Callers who get immediate, confident answers are far more likely to commit to renting — turning inquiries into revenue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── JOURNEY ── -->
+<section class="journey" id="journey">
+  <div class="journey-inner">
+    <div class="reveal">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">From first question to signed rental</h2>
+      <p class="section-sub" style="margin-bottom: 2.5rem">A seamless 5-step journey that turns curious callers into confident renters — all powered by your AI agent.</p>
+      <div class="journey-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Customer discovers your business</h4>
+            <p>They find you online, see your storage units, and have questions before committing.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>They click "Call the virtual agent"</h4>
+            <p>One tap connects them directly to your AI phone agent — no hold music, no voicemail.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>The AI answers every question</h4>
+            <p>Pricing, availability, sizes, security, access hours — answered clearly and confidently.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Customer is guided to the right unit</h4>
+            <p>The agent recommends the perfect size based on their needs and walks them through next steps.</p>
+          </div>
+        </div>
+        <div class="step" style="margin-bottom:0">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Rental is confirmed</h4>
+            <p>Information collected, inquiry logged, and a new rental relationship begins.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.2s">
+      <div class="journey-cta">
+        <div class="section-label" style="justify-content: center; margin-bottom: 0.5rem;">
+          Try it now
+        </div>
+        <p>Speak directly with our AI agent and see how it handles your storage rental questions.</p>
+        <a href="tel:+14314423844" class="phone-display">+1 (431) 442-3844</a>
+        <p>Available 24 hours a day, 7 days a week</p>
+        <a href="tel:+14314423844" class="btn-primary" style="width:100%; justify-content: center;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call the virtual agent
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST ── -->
+<section class="trust" id="trust">
+  <div class="reveal" style="text-align: center; max-width: 640px; margin: 0 auto 0.5rem;">
+    <div class="section-label" style="justify-content: center; "><span class="section-label" style="border-left:none; padding-left:0">Why clients trust LockrAI</span></div>
+    <h2 class="section-title">Security. Reliability. Professionalism.</h2>
+    <p class="section-sub" style="margin: 0 auto">Our system is built around the values that matter most to storage business owners and their customers.</p>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-item reveal">
+      <div class="ti">🔒</div>
+      <h5>Controlled access</h5>
+      <p>Clearly communicates security protocols and access procedures to every caller.</p>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:0.07s">
+      <div class="ti">📦</div>
+      <h5>Clean, maintained units</h5>
+      <p>The agent highlights the quality and condition of your storage spaces with confidence.</p>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:0.14s">
+      <div class="ti">🕐</div>
+      <h5>Always available</h5>
+      <p>24/7 availability means no missed calls — even evenings, weekends, and holidays.</p>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:0.21s">
+      <div class="ti">⚡</div>
+      <h5>Instant support</h5>
+      <p>Zero hold time. Every caller gets immediate, helpful responses every single time.</p>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:0.28s">
+      <div class="ti">🧠</div>
+      <h5>Smart assistance</h5>
+      <p>AI-powered conversation that feels natural, professional, and genuinely helpful.</p>
+    </div>
+    <div class="trust-item reveal" style="transition-delay:0.35s">
+      <div class="ti">📈</div>
+      <h5>Business growth</h5>
+      <p>Turn every inquiry into a potential rental — maximizing occupancy and revenue.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHATBOT PREVIEW ── -->
+<section class="chatbot-section" id="chatbot">
+  <div class="reveal">
+    <div class="section-label" style="justify-content: center;">Coming soon</div>
+    <h2 class="section-title">A chatbot for your website is on the way</h2>
+    <p class="section-sub">Soon, your customers will also be able to chat directly with an AI assistant from your website — no phone call required.</p>
+  </div>
+  <div class="chatbot-preview reveal" style="transition-delay:0.2s">
+    <div class="coming-badge">Preview</div>
+    <div class="chat-mockup">
+      <div class="chat-bubble ai">👋 Hi! Need help finding the right locker?</div>
+      <div class="chat-bubble user">Yes, I need something for a small business.</div>
+      <div class="chat-bubble ai">Great! Our Medium units (5×10 ft) are perfect for business storage. Would you like to check availability?</div>
+    </div>
+    <div class="chat-input">
+      <span>Type your question…</span>
+      <div class="chat-send-btn">
+        <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      </div>
+    </div>
+    <p style="font-size: 0.8rem; color: var(--text-soft); margin-top: 1rem;">This chatbot interface will be integrated directly into your website.</p>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta" id="contact">
+  <div class="reveal">
+    <div class="section-label">Get started today</div>
+    <h2 class="section-title">Turn every call into a rental opportunity</h2>
+    <p class="section-sub">Our virtual agent helps your customers get quick answers while giving your business a modern, reliable, and always-available image.</p>
+    <a href="tel:+14314423844" class="btn-cta-large">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" style="width:20px;height:20px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call the virtual agent
+    </a>
+    <p class="cta-phone">Direct line: <a href="tel:+14314423844">+1 (431) 442-3844</a></p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2025 LockrAI — AI-Powered Storage Rental Solutions &nbsp;·&nbsp; <a href="tel:+14314423844">+1 (431) 442-3844</a></p>
+</footer>
+
+<!-- ── FLOATING CHATBOT WIDGET ── -->
+<!--
+  ============================================================
+  FUTURE CHATBOT INTEGRATION POINT
+  Replace the static elements below with your live chat SDK.
+  
+  Example integrations:
+    - Tidio: add their <script> tag here
+    - Intercom: window.intercomSettings + <script>
+    - Custom: connect to your WebSocket/REST chatbot endpoint
+    - LockrAI Chat SDK (coming soon): import and initialize here
+  ============================================================
+-->
+<div class="chat-widget">
+  <div class="chat-bubble-popup">Hi 👋 Need help finding the right locker?</div>
+  <div class="chat-trigger" title="Chat coming soon">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Chatbot bubble dismiss on click (UX polish)
+const chatTrigger = document.querySelector('.chat-trigger');
+const chatPopup = document.querySelector('.chat-bubble-popup');
+chatTrigger.addEventListener('click', () => {
+  chatPopup.style.display = 'none';
+  // Future: initialize chatbot SDK here
+});
+</script>
+</body>
+</html>
